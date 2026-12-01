@@ -1,0 +1,39 @@
+name: Import verified source
+on:
+  push:
+    paths: [".github/workflows/import-source.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'setrojalabs/perfshift' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify and expand the reviewed source archive
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, zipfile
+          root = Path.cwd().resolve()
+          archive = root / "perfshift-source.zip"
+          expected = "c4c903699fb732908bf43754fd1fe7df5bab337003075d2162c7e0515abbbe4c"
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == expected
+          with zipfile.ZipFile(archive) as z:
+              for entry in z.infolist():
+                  dest = (root / entry.filename).resolve()
+                  assert root in dest.parents
+                  assert not any(p in {".git", ".github"} for p in Path(entry.filename).parts)
+              z.extractall(root)
+              print("Verified and extracted", len(z.infolist()), "source files")
+          archive.unlink()
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          git commit -m "Publish reviewed perfshift 0.2.0 source tree"
+          git push origin HEAD:main
