@@ -1,0 +1,15 @@
+{
+  "fresh_analyses_matching_stored_results": 24,
+  "resumed_requested_analyses": 12,
+  "cached_analyses_present": 24,
+  "empty_failure_log_schema_valid": true,
+  "full_study_summary_and_failure_log_unchanged": {
+    "performance_summary.csv": true,
+    "population_truth.csv": true,
+    "scenario_grid.csv": true,
+    "failure_log.csv": true
+  },
+  "checkpoints_retained": 6000,
+  "estimator_source_unchanged": true,
+  "archived_checkpoint_matches": 6000
+}

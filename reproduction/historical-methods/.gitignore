@@ -1,0 +1,4 @@
+data/local/*
+data/synthetic/*
+logs/*
+*.rds

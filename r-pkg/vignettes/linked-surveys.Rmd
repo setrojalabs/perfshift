@@ -1,0 +1,51 @@
+---
+title: "Repeated observations in shared PSUs"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Repeated observations in shared PSUs}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+When two periods share the same first-stage sample, their performance
+estimators are dependent. Both periods must receive the same PSU multiplier
+in each replicate. Arbitrary pairing of independent survey replicates would
+create dependence that the design does not justify.
+
+```{r}
+library(survey)
+library(perfshift)
+dat <- perfshift_example(linked=TRUE, seed=33)
+des <- lapply(dat, function(d) svydesign(~psu, strata=~strata,
+                                      weights=~weight, data=d, nest=TRUE))
+dsn <- perfshift_design(des[[1]], des[[2]], relation="linked", link="psu")
+fit <- perfshift_fit(dsn, ~risk, ~y, ~x)
+inf <- perfshift_infer(perfshift_decompose(fit))
+inf
+```
+
+The `link` column identifies PSUs one-to-one within each stratum. Both periods
+must have the same observed PSU frame. Fold assignments also follow the common
+PSU so linked observations cannot appear simultaneously in training and test
+folds. Individual membership and cluster sizes may differ between periods;
+the sampling theory still requires a common first-stage design. Analysts must
+justify any within-PSU sampling and weight adjustments themselves.
+
+This release supports with-replacement first-stage sampling and at least two
+PSUs per stratum. It rejects finite-population corrections, rotating PSU panels,
+linked replicate-only designs, and arbitrary individual links that cross PSUs.
+There is no general attrition or panel-selection correction.
+
+```{r invariant}
+# A strict diagnostic: identical periods have exactly zero total contrast.
+same <- perfshift_design(des[[1]], des[[1]], relation="linked", link="psu")
+z <- perfshift_infer(perfshift_decompose(perfshift_fit(same, ~risk, ~y, ~x)))
+z$table[z$table$term=="delta", ]
+```
+
+For a smooth estimand, if the period-specific linear contributions are
+$U_{h j,0}$ and $U_{h j,1}$, their sum belongs to a single shared PSU. The
+variance of their sum includes both cross terms. Joint resampling carries
+these terms through nuisance estimation as well. The validation study tests
+both positive and negative cross-period dependence against omission of those
+terms for the total Brier contrast.

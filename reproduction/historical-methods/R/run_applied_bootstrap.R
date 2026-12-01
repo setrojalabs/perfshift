@@ -1,0 +1,16 @@
+source('R/decomposition.R');source('R/applied_extension.R');source('R/applied_points.R')
+args<-commandArgs(TRUE);B<-if(length(args))as.integer(args[1]) else 1000L
+dat<-readRDS('data/local/applied_analysis.rds');base3<-applied_three_factor(dat$d0,dat$d1,dat$nu,dat$out$dr)
+saveRDS(base3,'results/applied/three_factor_point.rds')
+tab<-do.call(rbind,lapply(rownames(base3$components),function(cmp)data.frame(component=cmp,metric=colnames(base3$components),estimate=base3$components[cmp,])))
+write.csv(tab,'results/applied/three_factor_components.csv',row.names=FALSE)
+run_one<-function(b){path<-sprintf('results/applied/bootstrap_final/replicate_%04d.rds',b);if(file.exists(path))return(path)
+ start<-proc.time()[3];ans<-tryCatch({d0<-rescale_bootstrap(dat$d0,20270000+2*b);d1<-rescale_bootstrap(dat$d1,20270001+2*b)
+  nu<-fit_nuisance(d0,d1,dat$X0,dat$X1,K=5,seed=20261102);out<-lapply(c('dr','om','ipw'),function(m)estimate_cells_point(d0,d1,nu,method=m));names(out)<-c('dr','om','ipw');tr<-applied_three_factor(d0,d1,nu,out$dr)
+  list(components=lapply(out,`[[`,'components'),cells=lapply(out,`[[`,'cells'),three=tr$components,three_cells=tr$cells,error='')},error=function(e)list(error=conditionMessage(e)))
+ ans$seconds<-proc.time()[3]-start;ans$replicate<-b;saveRDS(ans,path);path}
+dir.create('results/applied/bootstrap_final',showWarnings=FALSE)
+workers<-as.integer(Sys.getenv('SURVEYSHIFT_APPLIED_WORKERS','6'));cl<-parallel::makePSOCKcluster(workers,outfile='logs/applied_bootstrap_workers.log')
+parallel::clusterCall(cl,function(root){setwd(root);source('R/decomposition.R');source('R/applied_extension.R');source('R/applied_points.R');NULL},getwd())
+parallel::clusterExport(cl,c('dat','run_one'))
+cat('Refitting nuisances in',B,'independent rescaled PSU replicates\n');flush.console();parallel::parLapplyLB(cl,seq_len(B),run_one);parallel::stopCluster(cl)

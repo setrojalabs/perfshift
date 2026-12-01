@@ -1,0 +1,5 @@
+source('R/performance_summary.R')
+z<-performance_one(c(0,0,0),c(0,0,0),0);stopifnot(z$point_completed==3,z$completed==3,z$zero_se_count==3,z$coverage==1,z$bias==0,z$mse==0,is.na(z$standardized_bias))
+z<-performance_one(c(1,2,3),c(1,0,NA),0);stopifnot(z$point_completed==3,z$completed==2,z$bias==2,z$coverage==.5,abs(z$unconditional_coverage-1/3)<1e-12,z$zero_se_count==1)
+z<-performance_one(c(NA,0),c(NA,0),0);stopifnot(z$completed==1,z$coverage==1,z$unconditional_coverage==.5)
+cat('Zero variance is retained; point accuracy and interval availability are summarized separately\n')

@@ -1,0 +1,5 @@
+{
+  "imputation_performed": false,
+  "reason": "No item missingness in the correctly defined primary predictor universe. First births and their co-twins have structurally absent intervals; recorded long intervals are retained.",
+  "missing_primary_items": 0
+}

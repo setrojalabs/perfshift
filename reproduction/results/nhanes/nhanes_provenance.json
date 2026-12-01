@@ -1,0 +1,148 @@
+{
+  "dataset": "NHANES public-use examination and demographic files",
+  "files": [
+    {
+      "name": "DEMO_E.xpt",
+      "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/DEMO_E.xpt",
+      "sha256": "02b8e97703d04bc99769c751881bece51ac9ba68cf18a2992a45d3bdfb856147"
+    },
+    {
+      "name": "BPX_E.xpt",
+      "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/BPX_E.xpt",
+      "sha256": "5a0303e68e0a4d7ebdbd2bc82f87852c31e44f1733782e107219bed9303baed5"
+    },
+    {
+      "name": "BMX_E.xpt",
+      "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/BMX_E.xpt",
+      "sha256": "b67b50dbd12c9510b49b6348b595b9fd073c422c0c6eac182f90ac57b491a97d"
+    },
+    {
+      "name": "DEMO_F.xpt",
+      "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/DEMO_F.xpt",
+      "sha256": "78c4d4a6e5eafa9da3bbb24a90d140fef5d8c0cda932a7ff8ee609288d4fae07"
+    },
+    {
+      "name": "BPX_F.xpt",
+      "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/BPX_F.xpt",
+      "sha256": "d09af545c732e5fb72c437e870823ec5d9efaed1ef3522210dcc1d8f47b9be57"
+    },
+    {
+      "name": "BMX_F.xpt",
+      "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/BMX_F.xpt",
+      "sha256": "1fa42e07764037674c3f56e1e76f990e10c32245897597de3d731c57b91d869a"
+    },
+    {
+      "name": "DEMO_H.xpt",
+      "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/DEMO_H.xpt",
+      "sha256": "f8f0cbb3085a323d4cde22349b164878fea1e64dbc404e65b5815c7816b547d7"
+    },
+    {
+      "name": "BPX_H.xpt",
+      "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/BPX_H.xpt",
+      "sha256": "b6641efc30ac9b9de328dfbf4110d0d120439aadca2c2bc89f2e77310d1a0c8e"
+    },
+    {
+      "name": "BMX_H.xpt",
+      "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/BMX_H.xpt",
+      "sha256": "fd5e9fc6e6aab0a4aee6e699f51497bbc9b62101f7f43aee924c473e38fd9442"
+    },
+    {
+      "name": "DEMO_J.xpt",
+      "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.xpt",
+      "sha256": "c0b46e0345ea19404928656277c8b0d10b0cca348a9b2fe4fc3c67e8b7ee73ec"
+    },
+    {
+      "name": "BPX_J.xpt",
+      "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BPX_J.xpt",
+      "sha256": "f98f1d9a4c18173e715c749b4294f6f1525140d5ad5751316bb17cc038fb3423"
+    },
+    {
+      "name": "BMX_J.xpt",
+      "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BMX_J.xpt",
+      "sha256": "8d675e42d8826ac98714b2c3dd4c5138a5e353fb4424f7eff5e6db4a01ce838a"
+    }
+  ],
+  "counts": [
+    {
+      "cycle": "2007-2008",
+      "adult_mec_records": 5707,
+      "complete_case_records": 5356,
+      "elevated_bp_events": 1100,
+      "psus": 32,
+      "strata": 16,
+      "retained_weight_fraction": 0.9421866176691461
+    },
+    {
+      "cycle": "2009-2010",
+      "adult_mec_records": 6059,
+      "complete_case_records": 5729,
+      "elevated_bp_events": 1035,
+      "psus": 31,
+      "strata": 15,
+      "retained_weight_fraction": 0.9514723306998236
+    },
+    {
+      "cycle": "2013-2014",
+      "adult_mec_records": 5588,
+      "complete_case_records": 5335,
+      "elevated_bp_events": 922,
+      "psus": 30,
+      "strata": 15,
+      "retained_weight_fraction": 0.9585765739167245
+    },
+    {
+      "cycle": "2017-2018",
+      "adult_mec_records": 5265,
+      "complete_case_records": 4932,
+      "elevated_bp_events": 1206,
+      "psus": 30,
+      "strata": 15,
+      "retained_weight_fraction": 0.9493851784015198
+    }
+  ],
+  "baseline_rule_training": "2007-2008",
+  "updated_rule_training": "2013-2014",
+  "evaluation": [
+    "2009-2010",
+    "2017-2018"
+  ],
+  "features": [
+    "intercept",
+    "age20",
+    "age20_sq",
+    "male",
+    "bmi5",
+    "age_male",
+    "age_bmi"
+  ],
+  "rule_coefficients": [
+    [
+      -1.994028945722077,
+      1.645538560909742,
+      -0.21797771108146058,
+      0.4237000919682818,
+      0.21415912919628535,
+      -0.6440988465103611,
+      -0.20134737705196534
+    ],
+    [
+      -2.313792919562585,
+      1.8118687067532087,
+      -0.2634655357948661,
+      0.6257818468755285,
+      0.2522840325881686,
+      -0.7650338528369095,
+      -0.28850283806315313
+    ]
+  ],
+  "replicates": 499,
+  "failure_count": 0,
+  "failures": [],
+  "inference_status": "complete",
+  "target": "Weighted complete-case adult MEC domain, separately normalized in each cycle; not the population with missing measurements.",
+  "outcome": "Mean of available first three systolic readings >=140 or diastolic readings >=90; elevated measured BP, not a hypertension diagnosis.",
+  "design": "WTMEC2YR weights, SDMVSTRA strata and SDMVPSU PSUs; cycles treated as independent. All full-frame PSUs verified retained.",
+  "interpretation": "Descriptive attribution of a concurrent screening rule; not causal or a validated clinical prediction recommendation.",
+  "score_uncertainty": "Conditional on independently fitted fixed rules; score-training uncertainty excluded.",
+  "overlap_target": "Separate sensitivity using common estimated tilt e(1-e); correct membership model required for its intended target."
+}

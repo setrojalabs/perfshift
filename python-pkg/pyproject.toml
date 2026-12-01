@@ -1,0 +1,34 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.12"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "perfshift"
+version = "0.2.0"
+description = "Doubly robust decomposition and joint inference for prediction performance under distribution and design shift"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [
+  {name="Sunday A. Adetunji", email="sundayadetunjisa@gmail.com"},
+  {name="Oluwatimileyin C. Adetunji", email="eniola16.to@gmail.com"}
+]
+dependencies = ["numpy>=1.23", "scipy>=1.10", "pandas>=1.5"]
+
+[project.urls]
+Repository = "https://github.com/setrojalabs/perfshift"
+Issues = "https://github.com/setrojalabs/perfshift/issues"
+
+[project.optional-dependencies]
+learners = ["scikit-learn>=1.2"]
+polars = ["polars>=0.20"]
+dev = ["pytest>=7.4", "build"]
+
+[tool.scikit-build]
+wheel.packages = ["perfshift"]
+sdist.include = ["include/perfshift_core.hpp", "pybind_bridge.cpp", "CMakeLists.txt"]
+sdist.exclude = ["**/*.pyd", "**/*.dll", "**/*.pyc", "**/__pycache__/**"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

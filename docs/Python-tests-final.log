@@ -1,0 +1,18 @@
+test_auc_ties_gradient (test_core.CoreTests.test_auc_ties_gradient) ... ok
+test_callback_length_and_joint_contrast (test_core.CoreTests.test_callback_length_and_joint_contrast) ... ok
+test_callback_refits_and_domain_retains_frame (test_core.CoreTests.test_callback_refits_and_domain_retains_frame) ... ok
+test_joint_plan_shared_key_survives_stratum_change (test_core.CoreTests.test_joint_plan_shared_key_survives_stratum_change) ... ok
+test_linked_identical_null (test_core.CoreTests.test_linked_identical_null) ... ok
+test_pair_inference_and_model_update (test_core.CoreTests.test_pair_inference_and_model_update) ... ok
+test_partial_overlap_rejected (test_core.CoreTests.test_partial_overlap_rejected) ... ok
+test_pr_tied_signed_rows (test_core.CoreTests.test_pr_tied_signed_rows) ... ok
+test_projection_exact_metrics (test_core.CoreTests.test_projection_exact_metrics) ... ok
+test_projection_infeasible (test_core.CoreTests.test_projection_infeasible) ... ok
+test_psu_covariance (test_core.CoreTests.test_psu_covariance) ... ok
+test_shapley_additivity_null_player (test_core.CoreTests.test_shapley_additivity_null_player) ... ok
+test_shared_folds (test_core.CoreTests.test_shared_folds) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.264s
+
+OK

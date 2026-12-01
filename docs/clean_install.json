@@ -1,0 +1,52 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "perfshift": "0.2.0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "scipy": "1.18.1",
+  "polars": "2.2.0",
+  "scikit-learn": "1.9.1",
+  "imported_from_installed_wheel": true,
+  "polars_point_parity": true,
+  "sklearn_foldwise_full_refit_smoke_replicates": 9,
+  "sklearn_failed_replicates": 0,
+  "nhanes_full_original_demographic_frame_check": [
+    {
+      "cycle": "2007-2008",
+      "adult_mec_records": 5707,
+      "complete_case_records": 5356,
+      "elevated_bp_events": 1100,
+      "psus": 32,
+      "strata": 16,
+      "retained_weight_fraction": 0.9421866176691461
+    },
+    {
+      "cycle": "2009-2010",
+      "adult_mec_records": 6059,
+      "complete_case_records": 5729,
+      "elevated_bp_events": 1035,
+      "psus": 31,
+      "strata": 15,
+      "retained_weight_fraction": 0.9514723306998236
+    },
+    {
+      "cycle": "2013-2014",
+      "adult_mec_records": 5588,
+      "complete_case_records": 5335,
+      "elevated_bp_events": 922,
+      "psus": 30,
+      "strata": 15,
+      "retained_weight_fraction": 0.9585765739167245
+    },
+    {
+      "cycle": "2017-2018",
+      "adult_mec_records": 5265,
+      "complete_case_records": 4932,
+      "elevated_bp_events": 1206,
+      "psus": 30,
+      "strata": 15,
+      "retained_weight_fraction": 0.9493851784015198
+    }
+  ]
+}

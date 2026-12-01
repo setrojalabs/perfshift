@@ -1,0 +1,58 @@
+---
+title: "Independent survey populations"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Independent survey populations}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE, comment="#>")
+```
+
+The outcome is binary and the risk score is fixed before the evaluation data
+are observed. All data here are synthetic. A change in performance is a
+descriptive population contrast conditional on the chosen covariates.
+
+```{r}
+library(survey)
+library(perfshift)
+dat <- perfshift_example(seed=11)
+des <- lapply(dat, function(d) svydesign(~psu, strata=~strata,
+                                      weights=~weight, data=d, nest=TRUE))
+harmonize <- data.frame(variable=c("y","x","risk"),
+  source0=c("y","x","risk"), source1=c("y","x","risk"),
+  definition0=c("binary event","binary covariate","fixed probability"),
+  definition1=c("binary event","binary covariate","fixed probability"),
+  instrument0="synthetic generator", instrument1="synthetic generator")
+dsn <- perfshift_design(des[[1]], des[[2]], harmonize=harmonize)
+fit <- perfshift_fit(dsn, ~risk, ~y, ~x, folds=2, seed=42)
+dec <- perfshift_decompose(fit, c("auc","brier"))
+dec$cells
+dec$components
+```
+
+Rows 00 and 11 use observed outcomes. Row 01 combines period 0 covariates with
+period 1 outcome risk; row 10 reverses that combination. The two Shapley
+contributions sum to the total change. The interaction measures path dependence.
+
+```{r}
+inf <- perfshift_infer(dec)
+perfshift_report(inf)
+perfshift_equivalence(inf, margin=c(auc=.02, brier=.01))
+```
+
+Equivalence margins should be chosen substantively before examining results.
+A 95% interval containing zero is not evidence of equivalence. The two one-sided
+tests use a 90% interval when alpha is 0.05.
+
+```{r plot, fig.width=6, fig.height=3.5}
+par(mar=c(4,7,1,1))
+plot(inf, metric="auc")
+```
+
+`perfshift_diagnose(inf)` returns ratio ranges, survey and transported effective
+sample sizes, model-matrix balance, calibration feasibility and replicate tails.
+Changing measurement definitions can alter the outcome-mechanism contribution.
+Supplying no harmonization record leaves comparability explicitly unverified.

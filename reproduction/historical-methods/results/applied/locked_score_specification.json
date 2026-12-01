@@ -1,0 +1,37 @@
+{
+  "coefficients": {
+    "Intercept": -1.4422440483551746,
+    "maternal_age_birth": -0.33463403656383045,
+    "maternal_age_birth_missing": 0,
+    "parity_birth_num": 0.28365476204072482,
+    "parity_birth_num_missing": 0,
+    "preceding_interval_months": -0.39720776295440446,
+    "preceding_interval_months_missing": 0.53732203598614636,
+    "child_sex_Male": 0.25721079526851109,
+    "child_sex_Missing": 0,
+    "multiple_birth_No": -1.8104732486802548,
+    "multiple_birth_Yes": 0,
+    "has_previous_birth_No": 0,
+    "has_previous_birth_Yes": 0
+  },
+  "feature_specification": {
+    "cont": ["maternal_age_birth", "parity_birth_num", "preceding_interval_months"],
+    "cats": ["child_sex", "multiple_birth", "has_previous_birth"],
+    "med": [26.75, 3, 30],
+    "levels": {
+      "child_sex": ["Female", "Male", "Missing"],
+      "multiple_birth": ["Missing", "No", "Yes"],
+      "has_previous_birth": ["Missing", "No", "Yes"]
+    }
+  },
+  "continuous_scaling": {
+    "maternal_age_birth": 30,
+    "parity_birth_num": 4,
+    "preceding_interval_months": 36
+  },
+  "link": "logit",
+  "split_seed": 20261101,
+  "cohort": "Births 1-59 months before interview",
+  "outcome": "Death in month zero",
+  "note": "Zero coefficients include structurally empty or aliased design columns. No participant identifiers are exported."
+}

@@ -1,0 +1,12 @@
+{
+  "datasets": 1000,
+  "replicates_per_dataset": 199,
+  "clusters_per_period": 80,
+  "records_per_cluster": 6,
+  "reference_grid": 100000,
+  "reference_grid_difference": 8.662023024742262e-09,
+  "elapsed_seconds": 1530.445074081421,
+  "failure_records": 0,
+  "engine": "perfshift native Python/C++17 0.2.0",
+  "scope": "Three-factor fixed-rule update, parametric nuisance misspecification and independent/shared clusters. Not a validation of every planned learner or survival metric."
+}

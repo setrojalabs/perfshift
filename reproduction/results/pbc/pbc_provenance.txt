@@ -1,0 +1,13 @@
+Public data: survival::pbcseq; follow-up laboratory data from the Mayo Clinic PBC study.
+Installed survival version: 3.7.0
+Paired complete-case subjects: 250
+Baseline events: 93
+Follow-up events: 96
+Failed replicates: 0
+Follow-up visit: nearest day 365 within days 270-540; baseline day 0.
+Target: subjects observed with complete measurements at both selected visits.
+Missingness is potentially informative. This analysis does not correct selection/attrition.
+This is longitudinal clinical follow-up, not a representative population aging study.
+Rule: expit(-0.5 + 0.3*(age-50)/20 - (albumin-3.5)); prespecified illustrative rule.
+Reference: Therneau and Grambsch (2000), Modeling Survival Data: Extending the Cox Model.
+Documentation: https://stat.ethz.ch/R-manual/R-devel/library/survival/html/pbcseq.html

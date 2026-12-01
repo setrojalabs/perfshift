@@ -1,0 +1,8 @@
+{
+  "datasets": 72000,
+  "method_specification_fits": 1440000,
+  "failed_joint_fits": 0,
+  "both_correct_auc_coverage_min": 0.9385,
+  "both_correct_auc_coverage_max": 0.9635,
+  "maximum_absolute_standardized_bias_pct": 7.05186627386232
+}

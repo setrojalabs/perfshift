@@ -1,0 +1,4 @@
+"group","births","deaths","weighted_prevalence","observed_psus","design_psus","strata","minimum_psus_per_stratum","maximum_psus_per_stratum","design_df"
+"training_2018",22852,834,0.0375309619473598,941,941,74,1,34,867
+"evaluation_2018",10456,403,0.0421309950796207,448,448,74,2,15,374
+"evaluation_2024",27337,1023,0.0401512594354071,1375,1378,74,2,48,1304

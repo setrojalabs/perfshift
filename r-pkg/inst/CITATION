@@ -1,0 +1,5 @@
+citHeader("To cite perfshift in publications use:")
+citEntry(entry="Manual", title="perfshift: Doubly robust decomposition and joint inference for prediction performance under distribution and design shift",
+  author=personList(person("Sunday A.","Adetunji"),person("Oluwatimileyin C.","Adetunji")),
+  year="2026", note="R package version 0.2.0",
+  textVersion="Adetunji SA and Adetunji OC (2026). perfshift: Doubly robust decomposition and joint inference for prediction performance under distribution and design shift. R package version 0.2.0.")

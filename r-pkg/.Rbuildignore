@@ -1,0 +1,13 @@
+^\.github$
+^\.git$
+^\.gitignore$
+^README\.md$
+^LICENSE\.md$
+^CITATION\.cff$
+^CONTRIBUTING\.md$
+^CODE_OF_CONDUCT\.md$
+^SECURITY\.md$
+^cran-comments\.md$
+^paper$
+^reproduction$
+^release-status\.md$

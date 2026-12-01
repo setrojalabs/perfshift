@@ -1,0 +1,6 @@
+{
+  "attempted": 1000,
+  "successful": 999,
+  "failed": 1,
+  "reason": "Retrospective stability sensitivity after raw-polynomial bootstrap tail diagnosis"
+}

@@ -1,0 +1,45 @@
+---
+title: "Agency-supplied replicate weights"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Agency-supplied replicate weights}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+Replicate weights carry the sampling agency's variance prescription. The
+package uses the full analysis weights returned by `weights(design,
+type="analysis")` and the supplied scale, replicate scales and centering rule.
+It does not reconstruct confidential strata or assume replicate columns are
+matched across independent surveys.
+
+```{r}
+library(survey)
+library(perfshift)
+dat <- perfshift_example(seed=22)
+des <- lapply(dat, function(d) svydesign(~psu, strata=~strata,
+                                      weights=~weight, data=d, nest=TRUE))
+rp <- lapply(des, as.svrepdesign, type="JKn", mse=TRUE)
+dsn <- perfshift_design(rp[[1]], rp[[2]], fold_unit="psu")
+dec <- perfshift_decompose(perfshift_fit(dsn, ~risk, ~y, ~x, folds=2))
+inf <- perfshift_infer(dec)
+inf
+vapply(inf$replicates, nrow, integer(1))
+inf$plans
+```
+
+The two independent covariance contributions are added. The degrees of freedom
+are the smaller of the two design degrees of freedom, a conservative working
+choice rather than a derived finite-sample pivot for nonlinear attribution.
+Supplied calibration or raking adjustments are propagated only to the extent
+they are already encoded in the agency's replicate weights.
+
+If no dependency identifiers are released, set `folds=1`. This uses weighted
+finite-dimensional logistic fits without cross-fitting; record-level splitting
+cannot recreate unknown survey clusters. Negative replicate weights and zero
+full-sample weights are rejected. Every failure is retained and any failure
+withholds the entire covariance estimate.
+
+The test suite independently compares observed Brier variances with
+`survey::withReplicates()` and checks agreement between automatic and supplied
+jackknife weights, including both mean-centered and MSE-centered formulas.

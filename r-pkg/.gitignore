@@ -1,0 +1,14 @@
+.Rhistory
+.RData
+.Rproj.user/
+*.Rcheck/
+*.tar.gz
+*.zip
+__pycache__/
+*.pyc
+reproduction/raw/
+reproduction/results/raw/
+reproduction/smoke/
+.Ruserdata
+.DS_Store
+Thumbs.db

@@ -1,0 +1,10 @@
+source('R/cell_engine.R');source('R/simulation_dgm.R');source('R/three_factor.R');source('R/cell_fast.R')
+dir.create('data/synthetic',recursive=TRUE,showWarnings=FALSE);w<-simulation_world('S4',.05,.045,'correct');ds<-sample_world(w,400,seed=20261112);rows<-list()
+for(t in 1:2){d<-ds[[t]];for(i in seq_len(nrow(d$N)))for(j in which(d$N[i,]>0)){n<-d$N[i,j];y<-c(rep(1,d$Y[i,j]),rep(0,n-d$Y[i,j]));rows[[length(rows)+1]]<-data.frame(period=t-1,psu=i,stratum=d$strata[i],weight=d$w[i],fold=d$fold[i],w$V[rep(j,n),,drop=FALSE],y=y,locked_score=w$p[j],data_type='synthetic')}}
+out<-do.call(rbind,rows);write.csv(out,'data/synthetic/example_births.csv',row.names=FALSE)
+write.csv(data.frame(w$V,q0=w$q[[1]],q1=w$q[[2]],m0=w$m[[1]],m1=w$m[[2]],locked_score=w$p),'data/synthetic/population_support.csv',row.names=FALSE)
+write.csv(data.frame(component=rownames(w$truth),w$truth,check.names=FALSE),'data/synthetic/population_truth.csv',row.names=FALSE)
+nu<-cell_nuisance(ds,cbind(1,log(w$q[[2]]/w$q[[1]])),lapply(w$m,function(m)cbind(1,qlogis(m))));fit<-cell_estimate(cache_cell_design(ds),w$p,nu)
+write.csv(data.frame(component=rownames(fit$components),fit$components,check.names=FALSE),'data/synthetic/example_estimates.csv',row.names=FALSE)
+saveRDS(list(world=w,sample=ds),'data/synthetic/example_aggregated.rds')
+cat('Wrote',nrow(out),'fully synthetic records and their exact population truths\n')

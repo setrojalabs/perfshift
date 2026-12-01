@@ -1,0 +1,37 @@
+test_that('three-factor updates retain exact additivity and null rule', {
+  data <- perfshift_example(psus=12,size=10)
+  design <- perfshift_cohort(data[[1]],data[[2]],psu='psu',strata='strata',weights='weight')
+  fit <- perfshift_fit(design,~risk,~y,~x,folds=1)
+  two <- perfshift_decompose(fit)
+  three <- perfshift_decompose(fit,score1=~risk)
+  expect_equal(three$components['prediction_rule',],c(auc=0,brier=0),tolerance=1e-12)
+  expect_equal(three$components[1:3,],two$components[1:3,],tolerance=1e-12)
+  expect_equal(coef(three),three$components)
+  expect_error(perfshift_fit(design,~risk,~y,~x,folds=1,risk_learner=function(...) .5),'one probability')
+})
+
+test_that('a supplied joint plan preserves identical-wave covariance', {
+  data <- perfshift_example(psus=8,size=12)[[1]]
+  d <- survey::svydesign(~psu,strata=~strata,weights=~weight,data=data,nest=TRUE)
+  r <- survey::as.svrepdesign(d,type='JKn')
+  pair <- perfshift_design(r,r,relation='joint_replicates',link='psu')
+  fit <- perfshift_fit(pair,~risk,~y,~x,folds=1)
+  dec <- perfshift_decompose(fit)
+  inf <- perfshift_infer(dec,joint_df=survey::degf(r))
+  expect_equal(nrow(inf$failures),0)
+  expect_lt(abs(inf$covariance['delta:auc','delta:auc']),1e-20)
+  expect_error(perfshift_infer(dec),'joint_df')
+  expect_equal(vcov(inf),inf$covariance)
+  expect_equal(unname(confint(inf)[,'lower']),inf$table$lower)
+})
+
+test_that('projection handles rank-redundant moments and failures', {
+  p <- seq(.1,.9,length.out=20); P <- rep(1/20,20); A <- P*(.3+.4*p)
+  phi <- cbind(1,p,p,stats::qlogis(p))
+  z <- perfshift_project(P,rep(.5,20),A,phi)
+  expect_true(z$converged)
+  expect_equal(as.numeric(crossprod(z$cases,phi)),as.numeric(crossprod(A,phi)),tolerance=1e-8)
+  bad <- perfshift_project(P,rep(.5,20),rep(.1,20),matrix(1,20,1))
+  expect_false(bad$converged)
+  expect_null(bad$cases)
+})

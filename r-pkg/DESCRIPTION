@@ -1,0 +1,32 @@
+Package: perfshift
+Type: Package
+Title: Decompose Prediction Performance Change in Complex Surveys
+Version: 0.2.0
+Authors@R: c(
+    person("Sunday A.", "Adetunji", email = "sundayadetunjisa@gmail.com",
+        role = c("aut", "cre"), comment = c(ORCID = "0000-0001-9321-9957")),
+    person("Oluwatimileyin C.", "Adetunji", email = "eniola16.to@gmail.com",
+        role = "aut", comment = c(ORCID = "0009-0003-4779-9286")))
+Description: Decomposes differences in fixed binary prediction performance
+    into case-mix, outcome-mechanism and optional prediction-rule contributions using augmented
+    survey-weighted measures. Supports independent survey designs and
+    supplied replicate weights, as well as linked samples with identical
+    first-stage cluster frames. Provides nuisance-refitting replicate
+    inference, overlap and calibration diagnostics, equivalence tests and
+    structured reporting. Native C++ kernels are shared with the companion
+    Python interface. Optional moment-preserving nonnegative projection and
+    overlap-tilted sensitivity analyses expose their feasibility conditions.
+    Attribution is descriptive rather than causal.
+License: GPL-3
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: survey, stats, graphics, utils, Rcpp
+Suggests: testthat (>= 3.0.0), knitr, rmarkdown
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+NeedsCompilation: yes
+RoxygenNote: 7.3.3
+LinkingTo: Rcpp
+SystemRequirements: C++17
+URL: https://github.com/setrojalabs/perfshift
+BugReports: https://github.com/setrojalabs/perfshift/issues

@@ -1,0 +1,8 @@
+{
+  "attempted": 1000,
+  "successful": 999,
+  "failed": 1,
+  "degrees_of_freedom": 1678,
+  "net_benefit_max_critical": 2.5267,
+  "interval": "Wald using refitted PSU-bootstrap standard error and survey t critical value"
+}

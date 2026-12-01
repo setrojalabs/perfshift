@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this software and its companion methods manuscript."
+type: software
+title: "perfshift: Doubly robust decomposition and joint inference for prediction performance under distribution and design shift"
+version: 0.2.0
+date-released: 2026-11-30
+license: GPL-3.0-only
+authors:
+  - family-names: Adetunji
+    given-names: Sunday A.
+    email: sundayadetunjisa@gmail.com
+    orcid: https://orcid.org/0000-0001-9321-9957
+  - family-names: Adetunji
+    given-names: Oluwatimileyin C.
+    email: eniola16.to@gmail.com
+    orcid: https://orcid.org/0009-0003-4779-9286
+repository-code: https://github.com/setrojalabs/perfshift
+url: https://github.com/setrojalabs/perfshift

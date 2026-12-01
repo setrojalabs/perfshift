@@ -1,0 +1,14 @@
+"term","coefficient"
+"Intercept",-1.44224404835517
+"maternal_age_birth",-0.33463403656383
+"maternal_age_birth_missing",0
+"parity_birth_num",0.283654762040725
+"parity_birth_num_missing",0
+"preceding_interval_months",-0.397207762954404
+"preceding_interval_months_missing",0.537322035986146
+"child_sex_Male",0.257210795268511
+"child_sex_Missing",0
+"multiple_birth_No",-1.81047324868025
+"multiple_birth_Yes",0
+"has_previous_birth_No",0
+"has_previous_birth_Yes",0

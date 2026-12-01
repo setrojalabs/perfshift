@@ -1,0 +1,10 @@
+{
+  "joss_words_approx": 1047,
+  "test_assertions": 49,
+  "test_cases": 18,
+  "analyses": 6000,
+  "point_failures": 0,
+  "interval_failures": 1,
+  "replicate_failures": 1,
+  "replicate_refits": 320000
+}

@@ -1,0 +1,14 @@
+*.o
+*.dll
+*.pyd
+*.so
+*.pyc
+__pycache__/
+.Rhistory
+.RData
+.venv/
+build/
+dist/
+*.Rcheck/
+public-data/
+.DS_Store
